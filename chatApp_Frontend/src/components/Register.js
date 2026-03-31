@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:5001";
+const BACKEND_URL = process.env.NODE_ENV === "production" 
+  ? "https://connect-chatapp-backend.onrender.com" 
+  : "http://localhost:5001";
 
 const Register = ({ setUser }) => {
   const [username, setUsername] = useState("");

@@ -5,7 +5,9 @@ import MessageList from "./MessageList";
 import EmojiPicker from 'emoji-picker-react'
 import "./chat.css";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:5001";
+const BACKEND_URL = process.env.NODE_ENV === "production" 
+  ? "https://connect-chatapp-backend.onrender.com" 
+  : "http://localhost:5001";
 const socket = io(BACKEND_URL);
 
 export const Chat = ({ user }) => {
@@ -22,7 +24,7 @@ export const Chat = ({ user }) => {
     // Fetch all users excluding the current user
     const fetchUsers = async () => {
       try {
-        const { data } = await axios.get("http://localhost:5001/users", {
+        const { data } = await axios.get(`${BACKEND_URL}/users`, {
           params: { currentUser: user.username },
         });
         setUsers(data);
@@ -76,7 +78,7 @@ export const Chat = ({ user }) => {
 
   const fetchMessages = async (receiver) => {
     try {
-      const { data } = await axios.get("http://localhost:5001/messages", {
+      const { data } = await axios.get(`${BACKEND_URL}/messages`, {
         params: { sender: user.username, receiver },
       });
       setMessages(data);
