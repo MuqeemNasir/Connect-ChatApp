@@ -32,9 +32,18 @@ io.on("connection", (socket) => {
     socket.on("send_message", async (data) => {
         const { sender, receiver, message } = data
         const newMessage = new Messages({ sender, receiver, message })
-        await newMessage.save()
+        const savedMessage = await newMessage.save()
 
-        socket.broadcast.emit("receive_message", data)
+        socket.broadcast.emit("receive_message", savedMessage)
+    })
+
+    // Typing indicators
+    socket.on("typing", (data) => {
+        socket.broadcast.emit("display_typing", data)
+    })
+
+    socket.on("stop_typing", (data) => {
+        socket.broadcast.emit("hide_typing", data)
     })
 
     socket.on("disconnect", () => {
