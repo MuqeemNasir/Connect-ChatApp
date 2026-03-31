@@ -1,49 +1,77 @@
 .chat-list {
-    border-right: 1px solid #ccc;
-    padding: 10px;
-    width: 200px;
-    float: left;
-  }
-  
-  .chat-user {
-    padding: 10px;
-    cursor: pointer;
-    border-bottom: 1px solid #eee;
-  }
-  
-  .chat-user:hover {
-    background-color: #f0f0f0;
-  }
-  
-  .chat-user.active {
-    background-color: #d0f0d0;
-  }
-  
-  .chat-window {
-    margin-left: 210px;
-    padding: 10px;
-  }
-    
-  .btn-primary{
-    background-color: #daf8cb;
-  }
-  .message-field{
-    min-width: 500px
-  }
+  border-right: 1px solid #ccc;
+  padding: 10px;
+  width: 200px;
+}
 
-  .message-timestamp{
-    font-size: 0.70rem;
-    color: #666;
-    text-align: right;
-    margin-top: 4px;
-  }
+.chat-content-wrapper {
+  display: flex;
+  width: 100%;
+}
 
-  .typing-indicator{
-    font-size: 0.75rem;
-    color: #888;
-    font-style: italic;
-    height: 10px;
-    margin-bottom: 5px;
-    margin-left: 30px;
-    text-align: left;
-  }
+.chat-user {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.chat-user:hover {
+  background-color: #f0f0f0;
+}
+
+.chat-user.active {
+  background-color: #d0f0d0;
+}
+
+.chat-window {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background-color: #daf8cb;
+}
+
+.message{
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 15px;
+  max-width: 70%;
+  width: fit-content;
+  word-wrap: break-word;
+}
+
+.message-sent{
+  background-color: #daf8cb;
+  align-self: flex-end;
+  text-align: left;
+}
+
+.message-received{
+  background-color: #f1f0f0;
+  align-self: flex-start;
+  text-align: left;
+}
+.message-field {
+  width: 100%;
+}
+
+.message-timestamp {
+  font-size: 0.7rem;
+  color: #666;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.typing-indicator {
+  font-size: 0.75rem;
+  color: #888;
+  font-style: italic;
+  height: 10px;
+  margin-bottom: 5px;
+  margin-left: 5rem;
+  text-align: left;
+}

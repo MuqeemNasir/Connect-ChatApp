@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { io } from "socket.io-client";
 import axios from "axios";
 import MessageList from "./MessageList";
+import EmojiPicker from 'emoji-picker-react'
 import "./chat.css";
 
 const socket = io("http://localhost:5001");
@@ -12,6 +13,7 @@ export const Chat = ({ user }) => {
   const [messages, setMessages] = useState([]);
   const [currentMessage, setCurrentMessage] = useState("");
   const [typingUser, setTypingUser] = useState("")
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false)
 
   const typingTimeoutRef = useRef(null)
 
@@ -69,6 +71,20 @@ export const Chat = ({ user }) => {
     }
   };
 
+  const handleEmojiClick = (emojiObject) => {
+    setCurrentMessage((prev) => prev + emojiObject.emoji)
+
+    if(typingTimeoutRef.current){
+      clearTimeout(typingTimeoutRef.current)
+    }
+
+    socket.emit("typing", {sender: user.username, receiver: currentChat})
+
+    typingTimeoutRef.current = setTimeout(() => {
+      socket.emit("stop_typing", {sender: user.username, receiver: currentChat})
+    }, 1500)
+  }
+
   const handleTyping = (e) => {
     setCurrentMessage(e.target.value)
 
@@ -101,7 +117,7 @@ export const Chat = ({ user }) => {
     setMessages((prev) => [...prev, messageData]);
     setCurrentMessage("");
 
-    if(typingTimeoutRef.current){
+    if (typingTimeoutRef.current) {
       clearTimeout(typingTimeoutRef.current)
     }
 
@@ -111,6 +127,9 @@ export const Chat = ({ user }) => {
   return (
     <div className="chat-container">
       <h2>Welcome, {user.username}</h2>
+      
+      <div className="chat-content-wrapper">
+
       <div className="chat-list">
         <h3>Chats</h3>
         {users.map((u) => (
@@ -133,20 +152,29 @@ export const Chat = ({ user }) => {
           <div className="typing-indicator">
             {typingUser ? `typing...` : <>&nbsp;</>}
           </div>
-          <div className="message-field">
+          <div className="message-field" style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%', marginTop: '5px' }}>
+            {showEmojiPicker && (
+              <div style={{ position: 'absolute', bottom: '60px', left: '0', zIndex: 1000 }}>
+                <EmojiPicker onEmojiClick={handleEmojiClick} />
+              </div>
+            )}
+            <button className="btn-prime" style={{ marginRight: '10px', padding: '5px 10px', fontSize: '1.2rem', cursor: 'pointer', border: 'none', background: 'none' }} onClick={() => setShowEmojiPicker((prev) => !prev)}>
+              😀
+            </button>
             <input
               type="text"
               placeholder="Type a message..."
               value={currentMessage}
-              style={{ minWidth: "400px" }}
+              style={{ flex: 1, padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
               onChange={handleTyping}
             />
-            <button className="btn-prime" onClick={sendMessage}>
+            <button className="btn-prime" onClick={sendMessage} style={{ marginLeft: '10px', padding: '10px 20px' }}>
               Send
             </button>
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 };
