@@ -13,11 +13,11 @@ const app = express()
 const server = http.createServer(app)
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:3000",
+        origin: "*",
     },
 })
 
-app.use(cors())
+app.use(cors({origin: "*"}))
 app.use(express.json())
 
 mongoose.connect(process.env.MONGO_URI).then(() => console.log("Mongodb connected")).catch((error) => console.error(error))

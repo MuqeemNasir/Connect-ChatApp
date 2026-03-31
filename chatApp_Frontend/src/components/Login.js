@@ -5,9 +5,11 @@ const Login = ({ setUser }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:5001";
+
   const handleLogin = async () => {
     try {
-      const { data } = await axios.post("http://localhost:5001/auth/login", {
+      const { data } = await axios.post(`${BACKEND_URL}/auth/login`, {
         username,
         password,
       });

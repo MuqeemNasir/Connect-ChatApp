@@ -5,7 +5,8 @@ import MessageList from "./MessageList";
 import EmojiPicker from 'emoji-picker-react'
 import "./chat.css";
 
-const socket = io("http://localhost:5001");
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:5001";
+const socket = io(BACKEND_URL);
 
 export const Chat = ({ user }) => {
   const [users, setUsers] = useState([]);
