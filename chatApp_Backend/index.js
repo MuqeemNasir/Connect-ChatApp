@@ -37,6 +37,18 @@ io.on("connection", (socket) => {
         socket.broadcast.emit("receive_message", savedMessage)
     })
 
+    // mark messages as read
+    socket.on("mark_read", async (data) => {
+        const { sender, receiver } = data
+
+        await Messages.updateMany(
+            { sender: sender, receiver: receiver, status: 'sent' },
+            { $set: { status: 'read' } },
+        )
+
+        socket.broadcast.emit("message_read", { sender, receiver })
+    })
+
     // Typing indicators
     socket.on("typing", (data) => {
         socket.broadcast.emit("display_typing", data)
@@ -73,7 +85,7 @@ app.get("/users", async (req, res) => {
         const users = await User.find({ username: { $ne: currentUser } })
         res.json(users)
     } catch (error) {
-        res.status(500).json({message: "Error fetching users."})
+        res.status(500).json({ message: "Error fetching users." })
     }
 })
 

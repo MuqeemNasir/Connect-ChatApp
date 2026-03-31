@@ -19,8 +19,13 @@ const MessageList = ({ messages, user }) => {
             <strong>{msg.sender}: </strong>
             {msg.message}
           </div>
-          <div className="message-timestamp">
-            {formatTime(msg.createdAt)}
+          <div className="message-timestamp" style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '5px'}}>
+            <span>{formatTime(msg.createdAt)}</span>
+            {msg.sender === user.username && (
+              <span style={{color: msg.status === 'read' ? '#53bdeb' : '#888', fontWeight: 'bold', fontSize: '0.85rem'}}>
+                {msg.status === 'read' ? '✓✓' : '✓'}
+              </span>
+            )}
           </div>
         </div>
       ))}
